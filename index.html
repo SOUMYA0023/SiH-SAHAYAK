@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahayak - Educational AI Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">Sahayak</h1>
+            <p class="subtitle">Your AI-Powered Educational Assistant</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Student Tools Column -->
+            <section class="tools-column student-tools">
+                <h2 class="column-title">
+                    <i class="fas fa-graduation-cap"></i>
+                    Student Tools
+                </h2>
+                
+                <div class="tool-card" data-tool="notes-generator">
+                    <div class="card-header">
+                        <i class="fas fa-file-text"></i>
+                        <h3>Smart Notes Generator</h3>
+                    </div>
+                    <p>Transform your notes into organized summaries with AI-powered insights.</p>
+                    <div class="card-buttons">
+                        <button class="btn btn-primary" onclick="openModal('notes-modal')">
+                            <i class="fas fa-magic"></i>
+                            Generate Summary
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-highlight"></i>
+                            Highlight Key Points
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-download"></i>
+                            Download PDF
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tool-card" data-tool="assignment-helper">
+                    <div class="card-header">
+                        <i class="fas fa-tasks"></i>
+                        <h3>Assignment Helper</h3>
+                    </div>
+                    <p>Get AI assistance with assignments, hints, and reference materials.</p>
+                    <div class="card-buttons">
+                        <button class="btn btn-primary" onclick="openModal('assignment-modal')">
+                            <i class="fas fa-lightbulb"></i>
+                            Get Hints
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-edit"></i>
+                            Generate Draft
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-search"></i>
+                            Check Plagiarism
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tool-card" data-tool="study-planner">
+                    <div class="card-header">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h3>Study Schedule Planner</h3>
+                    </div>
+                    <p>Create personalized study schedules with AI recommendations.</p>
+                    <div class="card-buttons">
+                        <button class="btn btn-primary" onclick="openModal('planner-modal')">
+                            <i class="fas fa-clock"></i>
+                            Best Study Time
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-redo"></i>
+                            Revision Slots
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-calendar"></i>
+                            View Calendar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tool-card" data-tool="resource-recommender">
+                    <div class="card-header">
+                        <i class="fas fa-book"></i>
+                        <h3>Resource Recommender</h3>
+                    </div>
+                    <p>Discover books, videos, and research papers tailored to your learning needs.</p>
+                    <div class="card-buttons">
+                        <button class="btn btn-primary" onclick="openModal('resources-modal')">
+                            <i class="fas fa-search"></i>
+                            Find Resources
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-filter"></i>
+                            Apply Filters
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-export"></i>
+                            Export List
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mascot Section -->
+            <section class="mascot-section">
+                <div class="mascot-container">
+                    <div class="mascot">
+                        <div class="mascot-head">
+                            <div class="eyes">
+                                <div class="eye left-eye">
+                                    <div class="pupil"></div>
+                                </div>
+                                <div class="eye right-eye">
+                                    <div class="pupil"></div>
+                                </div>
+                            </div>
+                            <div class="mouth"></div>
+                        </div>
+                        <div class="mascot-body">
+                            <div class="arm left-arm">
+                                <div class="hand left-hand"></div>
+                            </div>
+                            <div class="arm right-arm">
+                                <div class="hand right-hand"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mascot-speech-bubble">
+                    <p>Hello! I'm here to help you learn and teach more effectively!</p>
+                </div>
+            </section>
+
+            <!-- Teacher Tools Column -->
+            <section class="tools-column teacher-tools">
+                <h2 class="column-title">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    Teacher Tools
+                </h2>
+                
+                <div class="tool-card" data-tool="lesson-planner">
+                    <div class="card-header">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h3>Lesson Plan Creator</h3>
+                    </div>
+                    <p>Generate structured lesson plans with AI-powered content and resources.</p>
+                    <div class="card-buttons">
+                        <button class="btn btn-primary" onclick="openModal('lesson-modal')">
+                            <i class="fas fa-plus"></i>
+                            Create Plan
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-file-pdf"></i>
+                            Save as PDF
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-presentation"></i>
+                            Generate Slides
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tool-card" data-tool="progress-tracker">
+                    <div class="card-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Student Progress Tracker</h3>
+                    </div>
+                    <p>Monitor student performance with detailed analytics and insights.</p>
+                    <div class="card-buttons">
+                        <button class="btn btn-primary" onclick="openModal('progress-modal')">
+                            <i class="fas fa-eye"></i>
+                            View Dashboard
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-filter"></i>
+                            Filter by Class
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-download"></i>
+                            Export Report
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tool-card" data-tool="analytics-dashboard">
+                    <div class="card-header">
+                        <i class="fas fa-chart-pie"></i>
+                        <h3>Analytics Dashboard</h3>
+                    </div>
+                    <p>Visualize performance trends and engagement metrics with interactive charts.</p>
+                    <div class="card-buttons">
+                        <button class="btn btn-primary" onclick="openModal('analytics-modal')">
+                            <i class="fas fa-chart-bar"></i>
+                            View Analytics
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-calendar"></i>
+                            Time Range
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-share"></i>
+                            Share Report
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tool-card" data-tool="teaching-methods">
+                    <div class="card-header">
+                        <i class="fas fa-brain"></i>
+                        <h3>AI Teaching Methods</h3>
+                    </div>
+                    <p>Explore innovative teaching strategies and interactive learning activities.</p>
+                    <div class="card-buttons">
+                        <button class="btn btn-primary" onclick="openModal('methods-modal')">
+                            <i class="fas fa-gamepad"></i>
+                            Browse Methods
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-tags"></i>
+                            Filter by Tag
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-bookmark"></i>
+                            Save Favorites
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Templates -->
+    <!-- Notes Generator Modal -->
+    <div id="notes-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Smart Notes Generator</h2>
+                <span class="close" onclick="closeModal('notes-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="upload-area">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drop your notes here or click to upload</p>
+                    <input type="file" accept=".txt,.pdf,.doc,.docx" hidden>
+                </div>
+                <textarea placeholder="Or paste your notes here..." rows="8"></textarea>
+                <div class="modal-buttons">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-magic"></i>
+                        Generate Summary
+                    </button>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-highlight"></i>
+                        Highlight Key Points
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Assignment Helper Modal -->
+    <div id="assignment-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Assignment Helper</h2>
+                <span class="close" onclick="closeModal('assignment-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <input type="text" placeholder="Assignment topic or question" class="assignment-input">
+                <textarea placeholder="Paste your assignment details here..." rows="6"></textarea>
+                <div class="modal-buttons">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-lightbulb"></i>
+                        Get Hints
+                    </button>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-edit"></i>
+                        Generate Draft
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Study Planner Modal -->
+    <div id="planner-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Study Schedule Planner</h2>
+                <span class="close" onclick="closeModal('planner-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="calendar-view">
+                    <div class="calendar-header">
+                        <button class="calendar-nav">&lt;</button>
+                        <h3>March 2024</h3>
+                        <button class="calendar-nav">&gt;</button>
+                    </div>
+                    <div class="calendar-grid">
+                        <!-- Calendar will be populated by JavaScript -->
+                    </div>
+                </div>
+                <div class="study-recommendations">
+                    <h4>AI Recommendations</h4>
+                    <div class="recommendation-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Best study time: 9:00 AM - 11:00 AM</span>
+                    </div>
+                    <div class="recommendation-item">
+                        <i class="fas fa-redo"></i>
+                        <span>Review session suggested for Math</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resource Recommender Modal -->
+    <div id="resources-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Resource Recommender</h2>
+                <span class="close" onclick="closeModal('resources-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="search-section">
+                    <input type="text" placeholder="Search for resources..." class="search-input">
+                    <div class="filters">
+                        <select>
+                            <option>All Types</option>
+                            <option>Books</option>
+                            <option>Videos</option>
+                            <option>Research Papers</option>
+                        </select>
+                        <select>
+                            <option>All Levels</option>
+                            <option>Beginner</option>
+                            <option>Intermediate</option>
+                            <option>Advanced</option>
+                        </select>
+                        <select>
+                            <option>All Pricing</option>
+                            <option>Free</option>
+                            <option>Paid</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="resources-list">
+                    <!-- Resources will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lesson Plan Modal -->
+    <div id="lesson-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Lesson Plan Creator</h2>
+                <span class="close" onclick="closeModal('lesson-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form class="lesson-form">
+                    <div class="form-group">
+                        <label>Topic</label>
+                        <input type="text" placeholder="Enter lesson topic" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Duration</label>
+                        <select>
+                            <option>30 minutes</option>
+                            <option>45 minutes</option>
+                            <option>60 minutes</option>
+                            <option>90 minutes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Learning Outcomes</label>
+                        <textarea placeholder="What should students learn?" rows="3"></textarea>
+                    </div>
+                    <div class="modal-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            Create Plan
+                        </button>
+                        <button type="button" class="btn btn-secondary">
+                            <i class="fas fa-presentation"></i>
+                            Generate Slides
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Tracker Modal -->
+    <div id="progress-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Student Progress Tracker</h2>
+                <span class="close" onclick="closeModal('progress-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="filters-section">
+                    <select>
+                        <option>All Classes</option>
+                        <option>Class 10A</option>
+                        <option>Class 10B</option>
+                        <option>Class 11A</option>
+                    </select>
+                    <select>
+                        <option>All Subjects</option>
+                        <option>Mathematics</option>
+                        <option>Science</option>
+                        <option>English</option>
+                    </select>
+                </div>
+                <div class="progress-dashboard">
+                    <!-- Progress charts and data will be populated by JavaScript -->
+                    <div class="progress-summary">
+                        <div class="stat-card">
+                            <h4>85%</h4>
+                            <p>Average Performance</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>92%</h4>
+                            <p>Attendance Rate</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>28</h4>
+                            <p>Total Students</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics Modal -->
+    <div id="analytics-modal" class="modal">
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <h2>Analytics Dashboard</h2>
+                <span class="close" onclick="closeModal('analytics-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="analytics-grid">
+                    <div class="chart-container">
+                        <h4>Performance Trends</h4>
+                        <div class="chart-placeholder">
+                            <!-- Chart will be rendered here -->
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <h4>Class Participation</h4>
+                        <div class="chart-placeholder">
+                            <!-- Chart will be rendered here -->
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <h4>Engagement Insights</h4>
+                        <div class="chart-placeholder">
+                            <!-- Chart will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teaching Methods Modal -->
+    <div id="methods-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>AI Teaching Methods</h2>
+                <span class="close" onclick="closeModal('methods-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="methods-filter">
+                    <div class="tag-filters">
+                        <span class="tag active">All</span>
+                        <span class="tag">Gamification</span>
+                        <span class="tag">Project-based</span>
+                        <span class="tag">Concept Reinforcement</span>
+                        <span class="tag">Interactive</span>
+                    </div>
+                </div>
+                <div class="methods-library">
+                    <div class="method-item">
+                        <h4>Interactive Quiz Builder</h4>
+                        <p>Create engaging quizzes with real-time feedback</p>
+                        <div class="method-tags">
+                            <span class="tag">Gamification</span>
+                            <span class="tag">Interactive</span>
+                        </div>
+                    </div>
+                    <div class="method-item">
+                        <h4>Project-Based Learning Framework</h4>
+                        <p>Structure long-term projects with milestone tracking</p>
+                        <div class="method-tags">
+                            <span class="tag">Project-based</span>
+                        </div>
+                    </div>
+                    <div class="method-item">
+                        <h4>Concept Mapping Tools</h4>
+                        <p>Visual learning through interactive concept maps</p>
+                        <div class="method-tags">
+                            <span class="tag">Concept Reinforcement</span>
+                            <span class="tag">Interactive</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
